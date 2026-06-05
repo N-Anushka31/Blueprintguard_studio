@@ -1,0 +1,1354 @@
+{
+  "app": {
+    "name": "CRM Pro Blueprint",
+    "description": "Generated blueprint for crm from natural language requirements.",
+    "version": "1.1.0"
+  },
+  "intent": {
+    "raw_prompt": "Build a CRM with login, contacts, dashboard, role-based access, and premium plan with payments. Admins can see analytics.",
+    "app_type": "crm",
+    "features": [
+      "analytics",
+      "dashboard",
+      "login",
+      "payments",
+      "premium_plan",
+      "role_based_access"
+    ],
+    "entities": [
+      "User",
+      "Contact",
+      "Subscription",
+      "Payment",
+      "Analytics"
+    ],
+    "roles": [
+      "admin",
+      "premium_user",
+      "user"
+    ],
+    "is_vague": false,
+    "has_conflicts": false,
+    "clarifications_needed": [],
+    "assumptions": []
+  },
+  "system_design": {
+    "architecture": {
+      "frontend": "Streamlit dynamic preview",
+      "backend": "Python pipeline runtime",
+      "database": "SQLite simulation",
+      "auth": "Role-based access control",
+      "generation_strategy": "deterministic modular compiler pipeline"
+    },
+    "pages": [
+      "LoginPage",
+      "DashboardPage",
+      "ContactPage",
+      "SubscriptionPage",
+      "PaymentPage",
+      "AnalyticsPage",
+      "PaymentsPage",
+      "AdminAnalyticsPage"
+    ],
+    "flows": [
+      "user_login",
+      "view_dashboard",
+      "manage_contact",
+      "manage_subscription",
+      "manage_payment",
+      "manage_analytics",
+      "process_payment",
+      "admin_view_analytics"
+    ],
+    "entities": [
+      "User",
+      "Contact",
+      "Subscription",
+      "Payment",
+      "Analytics"
+    ],
+    "roles": [
+      "admin",
+      "premium_user",
+      "user"
+    ],
+    "permissions": {
+      "admin": [
+        "*"
+      ],
+      "premium_user": [
+        "view_dashboard",
+        "manage_own_data",
+        "access_premium_features"
+      ],
+      "user": [
+        "view_dashboard",
+        "manage_own_data"
+      ]
+    },
+    "quality_mode": "reliable"
+  },
+  "ui_schema": {
+    "pages": [
+      {
+        "name": "LoginPage",
+        "route": "/login",
+        "layout": "auth",
+        "components": [
+          {
+            "name": "email_input",
+            "type": "input",
+            "bound_fields": [
+              "email"
+            ],
+            "action_endpoint": null
+          },
+          {
+            "name": "password_input",
+            "type": "password",
+            "bound_fields": [
+              "password"
+            ],
+            "action_endpoint": null
+          },
+          {
+            "name": "login_button",
+            "type": "button",
+            "bound_fields": [],
+            "action_endpoint": "/auth/login"
+          }
+        ],
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "uses_endpoints": [
+          "/auth/login"
+        ]
+      },
+      {
+        "name": "DashboardPage",
+        "route": "/dashboard",
+        "layout": "dashboard",
+        "components": [
+          {
+            "name": "summary_cards",
+            "type": "cards",
+            "bound_fields": [],
+            "action_endpoint": null
+          },
+          {
+            "name": "recent_activity",
+            "type": "list",
+            "bound_fields": [],
+            "action_endpoint": null
+          }
+        ],
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "uses_endpoints": [
+          "/auth/me"
+        ]
+      },
+      {
+        "name": "ContactsPage",
+        "route": "/contacts",
+        "layout": "table",
+        "components": [
+          {
+            "name": "contacts_form",
+            "type": "form",
+            "bound_fields": [
+              "created_at",
+              "updated_at",
+              "name",
+              "description",
+              "owner_id",
+              "status"
+            ],
+            "action_endpoint": "/contacts"
+          },
+          {
+            "name": "contacts_table",
+            "type": "table",
+            "bound_fields": [
+              "id",
+              "created_at",
+              "updated_at",
+              "name",
+              "description",
+              "owner_id",
+              "status"
+            ],
+            "action_endpoint": null
+          },
+          {
+            "name": "contacts_search",
+            "type": "search",
+            "bound_fields": [],
+            "action_endpoint": null
+          }
+        ],
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "uses_endpoints": [
+          "/contacts"
+        ]
+      },
+      {
+        "name": "SubscriptionsPage",
+        "route": "/subscriptions",
+        "layout": "table",
+        "components": [
+          {
+            "name": "subscriptions_form",
+            "type": "form",
+            "bound_fields": [
+              "created_at",
+              "updated_at",
+              "user_id",
+              "plan_name",
+              "is_active"
+            ],
+            "action_endpoint": "/subscriptions"
+          },
+          {
+            "name": "subscriptions_table",
+            "type": "table",
+            "bound_fields": [
+              "id",
+              "created_at",
+              "updated_at",
+              "user_id",
+              "plan_name",
+              "is_active"
+            ],
+            "action_endpoint": null
+          },
+          {
+            "name": "subscriptions_search",
+            "type": "search",
+            "bound_fields": [],
+            "action_endpoint": null
+          }
+        ],
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "uses_endpoints": [
+          "/subscriptions"
+        ]
+      },
+      {
+        "name": "PaymentsPage",
+        "route": "/payments",
+        "layout": "table",
+        "components": [
+          {
+            "name": "payments_form",
+            "type": "form",
+            "bound_fields": [
+              "created_at",
+              "updated_at",
+              "user_id",
+              "amount",
+              "status"
+            ],
+            "action_endpoint": "/payments"
+          },
+          {
+            "name": "payments_table",
+            "type": "table",
+            "bound_fields": [
+              "id",
+              "created_at",
+              "updated_at",
+              "user_id",
+              "amount",
+              "status"
+            ],
+            "action_endpoint": null
+          },
+          {
+            "name": "payments_search",
+            "type": "search",
+            "bound_fields": [],
+            "action_endpoint": null
+          }
+        ],
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "uses_endpoints": [
+          "/payments"
+        ]
+      },
+      {
+        "name": "AnalyticsPage",
+        "route": "/analytics",
+        "layout": "table",
+        "components": [
+          {
+            "name": "analytics_form",
+            "type": "form",
+            "bound_fields": [
+              "created_at",
+              "updated_at",
+              "metric_name",
+              "metric_value"
+            ],
+            "action_endpoint": "/analytics"
+          },
+          {
+            "name": "analytics_table",
+            "type": "table",
+            "bound_fields": [
+              "id",
+              "created_at",
+              "updated_at",
+              "metric_name",
+              "metric_value"
+            ],
+            "action_endpoint": null
+          },
+          {
+            "name": "analytics_search",
+            "type": "search",
+            "bound_fields": [],
+            "action_endpoint": null
+          }
+        ],
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "uses_endpoints": [
+          "/analytics"
+        ]
+      },
+      {
+        "name": "AdminAnalyticsPage",
+        "route": "/admin/analytics",
+        "layout": "dashboard",
+        "components": [
+          {
+            "name": "analytics_charts",
+            "type": "chart",
+            "bound_fields": [],
+            "action_endpoint": null
+          },
+          {
+            "name": "kpi_cards",
+            "type": "cards",
+            "bound_fields": [],
+            "action_endpoint": null
+          }
+        ],
+        "allowed_roles": [
+          "admin"
+        ],
+        "uses_endpoints": [
+          "/analytics"
+        ]
+      },
+      {
+        "name": "InjectedBrokenPage",
+        "route": "/broken",
+        "layout": "dashboard",
+        "components": [],
+        "allowed_roles": [
+          "admin"
+        ],
+        "uses_endpoints": [
+          "/missing_demo_endpoint"
+        ]
+      }
+    ]
+  },
+  "api_schema": {
+    "endpoints": [
+      {
+        "path": "/auth/login",
+        "method": "POST",
+        "request_fields": [
+          "email",
+          "password"
+        ],
+        "response_fields": [
+          "token",
+          "role"
+        ],
+        "auth_required": false,
+        "allowed_roles": [],
+        "related_table": null,
+        "validation": {}
+      },
+      {
+        "path": "/auth/me",
+        "method": "GET",
+        "request_fields": [],
+        "response_fields": [
+          "id",
+          "email",
+          "role"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": null,
+        "validation": {}
+      },
+      {
+        "path": "/users",
+        "method": "GET",
+        "request_fields": [],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "name",
+          "email",
+          "password_hash",
+          "role"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "users",
+        "validation": {}
+      },
+      {
+        "path": "/users",
+        "method": "POST",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "name",
+          "email",
+          "password_hash",
+          "role"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "name",
+          "email",
+          "password_hash",
+          "role"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "users",
+        "validation": {
+          "required": [
+            "created_at",
+            "updated_at",
+            "name",
+            "email",
+            "password_hash",
+            "role"
+          ]
+        }
+      },
+      {
+        "path": "/users/{id}",
+        "method": "PUT",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "name",
+          "email",
+          "password_hash",
+          "role"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "name",
+          "email",
+          "password_hash",
+          "role"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "users",
+        "validation": {}
+      },
+      {
+        "path": "/users/{id}",
+        "method": "DELETE",
+        "request_fields": [
+          "id"
+        ],
+        "response_fields": [
+          "deleted"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ],
+        "related_table": "users",
+        "validation": {}
+      },
+      {
+        "path": "/contacts",
+        "method": "GET",
+        "request_fields": [],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "name",
+          "description",
+          "owner_id",
+          "status"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "contacts",
+        "validation": {}
+      },
+      {
+        "path": "/contacts",
+        "method": "POST",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "name",
+          "description",
+          "owner_id",
+          "status"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "name",
+          "description",
+          "owner_id",
+          "status"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "contacts",
+        "validation": {
+          "required": [
+            "created_at",
+            "updated_at",
+            "name"
+          ]
+        }
+      },
+      {
+        "path": "/contacts/{id}",
+        "method": "PUT",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "name",
+          "description",
+          "owner_id",
+          "status"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "name",
+          "description",
+          "owner_id",
+          "status"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "contacts",
+        "validation": {}
+      },
+      {
+        "path": "/contacts/{id}",
+        "method": "DELETE",
+        "request_fields": [
+          "id"
+        ],
+        "response_fields": [
+          "deleted"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ],
+        "related_table": "contacts",
+        "validation": {}
+      },
+      {
+        "path": "/subscriptions",
+        "method": "GET",
+        "request_fields": [],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "user_id",
+          "plan_name",
+          "is_active"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "subscriptions",
+        "validation": {}
+      },
+      {
+        "path": "/subscriptions",
+        "method": "POST",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "user_id",
+          "plan_name",
+          "is_active"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "user_id",
+          "plan_name",
+          "is_active"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "subscriptions",
+        "validation": {
+          "required": [
+            "created_at",
+            "updated_at",
+            "user_id",
+            "plan_name",
+            "is_active"
+          ]
+        }
+      },
+      {
+        "path": "/subscriptions/{id}",
+        "method": "PUT",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "user_id",
+          "plan_name",
+          "is_active"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "user_id",
+          "plan_name",
+          "is_active"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "subscriptions",
+        "validation": {}
+      },
+      {
+        "path": "/subscriptions/{id}",
+        "method": "DELETE",
+        "request_fields": [
+          "id"
+        ],
+        "response_fields": [
+          "deleted"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ],
+        "related_table": "subscriptions",
+        "validation": {}
+      },
+      {
+        "path": "/payments",
+        "method": "GET",
+        "request_fields": [],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "user_id",
+          "amount",
+          "status"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "payments",
+        "validation": {}
+      },
+      {
+        "path": "/payments",
+        "method": "POST",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "user_id",
+          "amount",
+          "status"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "user_id",
+          "amount",
+          "status"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "payments",
+        "validation": {
+          "required": [
+            "created_at",
+            "updated_at",
+            "user_id",
+            "amount",
+            "status"
+          ]
+        }
+      },
+      {
+        "path": "/payments/{id}",
+        "method": "PUT",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "user_id",
+          "amount",
+          "status"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "user_id",
+          "amount",
+          "status"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "payments",
+        "validation": {}
+      },
+      {
+        "path": "/payments/{id}",
+        "method": "DELETE",
+        "request_fields": [
+          "id"
+        ],
+        "response_fields": [
+          "deleted"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ],
+        "related_table": "payments",
+        "validation": {}
+      },
+      {
+        "path": "/analytics",
+        "method": "GET",
+        "request_fields": [],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "metric_name",
+          "metric_value"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "analytics",
+        "validation": {}
+      },
+      {
+        "path": "/analytics",
+        "method": "POST",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "metric_name",
+          "metric_value"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "metric_name",
+          "metric_value"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "analytics",
+        "validation": {
+          "required": [
+            "created_at",
+            "updated_at",
+            "metric_name",
+            "metric_value"
+          ]
+        }
+      },
+      {
+        "path": "/analytics/{id}",
+        "method": "PUT",
+        "request_fields": [
+          "created_at",
+          "updated_at",
+          "metric_name",
+          "metric_value"
+        ],
+        "response_fields": [
+          "id",
+          "created_at",
+          "updated_at",
+          "metric_name",
+          "metric_value"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "analytics",
+        "validation": {}
+      },
+      {
+        "path": "/analytics/{id}",
+        "method": "DELETE",
+        "request_fields": [
+          "id"
+        ],
+        "response_fields": [
+          "deleted"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin"
+        ],
+        "related_table": "analytics",
+        "validation": {}
+      },
+      {
+        "path": "/missing_demo_endpoint",
+        "method": "GET",
+        "request_fields": [],
+        "response_fields": [
+          "id",
+          "name"
+        ],
+        "auth_required": true,
+        "allowed_roles": [
+          "admin",
+          "premium_user",
+          "user"
+        ],
+        "related_table": "missing_demo_endpoint",
+        "validation": {}
+      }
+    ]
+  },
+  "database_schema": {
+    "tables": [
+      {
+        "name": "users",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "primary_key": true,
+            "foreign_key": null
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "password_hash",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "role",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          }
+        ]
+      },
+      {
+        "name": "contacts",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "primary_key": true,
+            "foreign_key": null
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "required": false,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "owner_id",
+            "type": "integer",
+            "required": false,
+            "primary_key": false,
+            "foreign_key": "users.id"
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "required": false,
+            "primary_key": false,
+            "foreign_key": null
+          }
+        ]
+      },
+      {
+        "name": "subscriptions",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "primary_key": true,
+            "foreign_key": null
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "user_id",
+            "type": "integer",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": "users.id"
+          },
+          {
+            "name": "plan_name",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "is_active",
+            "type": "boolean",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          }
+        ]
+      },
+      {
+        "name": "payments",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "primary_key": true,
+            "foreign_key": null
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "user_id",
+            "type": "integer",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": "users.id"
+          },
+          {
+            "name": "amount",
+            "type": "float",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          }
+        ]
+      },
+      {
+        "name": "analytics",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "primary_key": true,
+            "foreign_key": null
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "metric_name",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "metric_value",
+            "type": "float",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          }
+        ]
+      },
+      {
+        "name": "missing_demo_endpoint",
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "required": true,
+            "primary_key": true,
+            "foreign_key": null
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "created_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          },
+          {
+            "name": "updated_at",
+            "type": "datetime",
+            "required": true,
+            "primary_key": false,
+            "foreign_key": null
+          }
+        ]
+      }
+    ]
+  },
+  "auth_system": {
+    "roles": [
+      "admin",
+      "premium_user",
+      "user"
+    ],
+    "permissions": {
+      "admin": [
+        "*"
+      ],
+      "premium_user": [
+        "view_dashboard",
+        "manage_own_data",
+        "access_premium_features"
+      ],
+      "user": [
+        "view_dashboard",
+        "manage_own_data"
+      ]
+    }
+  },
+  "business_logic": [
+    {
+      "name": "role_access_control",
+      "description": "Every protected API and page must check the user's role.",
+      "enforced_by": [
+        "auth_system",
+        "api_schema"
+      ]
+    },
+    {
+      "name": "ownership_rule",
+      "description": "Non-admin users can access only their own records unless explicitly permitted.",
+      "enforced_by": [
+        "api_schema"
+      ]
+    },
+    {
+      "name": "premium_gating",
+      "description": "Premium features require an active subscription or premium_user role.",
+      "enforced_by": [
+        "auth_system",
+        "api_schema",
+        "business_logic"
+      ]
+    },
+    {
+      "name": "payment_status_check",
+      "description": "Payment must be successful before subscription activation.",
+      "enforced_by": [
+        "api_schema",
+        "database_schema"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "validation_report": {
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "pydantic_contract": true,
+      "ui_api_consistency": true,
+      "api_db_consistency": true,
+      "auth_role_consistency": true,
+      "business_logic_enforceable": true
+    }
+  },
+  "repair_report": {
+    "repair_attempted": true,
+    "repair_count": 2,
+    "repairs": [
+      "Added missing API endpoint: GET /missing_demo_endpoint",
+      "Added missing database table: missing_demo_endpoint"
+    ],
+    "strategy": "targeted_layer_repair_not_full_retry",
+    "max_repair_passes": 4
+  },
+  "runtime_report": {
+    "execution_status": "success",
+    "created_tables": [
+      "users",
+      "contacts",
+      "subscriptions",
+      "payments",
+      "analytics",
+      "missing_demo_endpoint"
+    ],
+    "registered_routes": [
+      "POST /auth/login",
+      "GET /auth/me",
+      "GET /users",
+      "POST /users",
+      "PUT /users/{id}",
+      "DELETE /users/{id}",
+      "GET /contacts",
+      "POST /contacts",
+      "PUT /contacts/{id}",
+      "DELETE /contacts/{id}",
+      "GET /subscriptions",
+      "POST /subscriptions",
+      "PUT /subscriptions/{id}",
+      "DELETE /subscriptions/{id}",
+      "GET /payments",
+      "POST /payments",
+      "PUT /payments/{id}",
+      "DELETE /payments/{id}",
+      "GET /analytics",
+      "POST /analytics",
+      "PUT /analytics/{id}",
+      "DELETE /analytics/{id}",
+      "GET /missing_demo_endpoint"
+    ],
+    "rendered_pages": [
+      "/login",
+      "/dashboard",
+      "/contacts",
+      "/subscriptions",
+      "/payments",
+      "/analytics",
+      "/admin/analytics",
+      "/broken"
+    ],
+    "auth_tests": [
+      {
+        "role": "admin",
+        "endpoint": "/analytics",
+        "result": "allowed"
+      },
+      {
+        "role": "premium_user",
+        "endpoint": "/analytics",
+        "result": "allowed"
+      },
+      {
+        "role": "user",
+        "endpoint": "/analytics",
+        "result": "allowed"
+      }
+    ],
+    "errors": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "real_product_prompts": [
+    "Build a CRM with login, contacts, dashboard, role-based access, and premium plan with payments. Admins can see analytics.",
+    "Build a hospital management system with patients, doctors, appointments, bills, lab reports and role-based access.",
+    "Build a student attendance tracker with teachers, students, classes, attendance reports and dashboard.",
+    "Build an e-commerce store with products, cart, orders, payments and admin panel.",
+    "Build a task management app with teams, projects, deadlines, comments and role-based access.",
+    "Build a food delivery app with restaurants, menus, orders, delivery tracking and payments.",
+    "Build a job portal with candidates, recruiters, applications, premium listings and analytics.",
+    "Build an LMS with courses, quizzes, certificates and instructor dashboard.",
+    "Build a finance tracker with expenses, budgets, reports and monthly insights.",
+    "Build a support ticket system with customers, agents, tickets, priorities and SLA tracking."
+  ],
+  "edge_case_prompts": [
+    "Build an app.",
+    "Build a CRM but no database.",
+    "Build an app with login but users should not have accounts.",
+    "Build an e-commerce app with payments but no orders.",
+    "Build a hospital system but doctors and patients are the same table.",
+    "Build something like Instagram but for education.",
+    "Build a dashboard with analytics but no data.",
+    "Build a premium app but all features should be free.",
+    "Build a student system, maybe with teachers, maybe not.",
+    "Build an app for everyone with everything."
+  ]
+}
